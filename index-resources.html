@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Center - Sulawesi Selatan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px 40px;
+        }
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            margin-right: 15px;
+            font-size: 1.4em;
+        }
+        .card-custom {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            height: 100%;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .card-header-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+        .card-header-custom i {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+        .card-body-custom {
+            padding: 20px;
+        }
+        .card-body-custom p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .card-body-custom ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .card-body-custom li {
+            padding: 8px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+        .card-body-custom li:last-child {
+            border-bottom: none;
+        }
+        .card-body-custom li i {
+            margin-right: 8px;
+            color: #667eea;
+            width: 20px;
+        }
+        .btn-card {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-card:hover {
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            margin-top: 50px;
+            opacity: 0.9;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        .step-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            line-height: 35px;
+            text-align: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .quick-start-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .badge-success {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌴 Sulawesi Selatan - Resource Center</h1>
+        <p>Pusat Informasi & Management Panel</p>
+        <p><span class="status-badge">✓ Sistem Siap Digunakan</span></p>
+    </div>
+
+    <div class="container-main">
+        <!-- QUICK START -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-rocket"></i> Quick Start (Mulai di Sini!)
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-database"></i> Step 1: Inisialisasi Database
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>PENTING!</strong> Jalankan ini terlebih dahulu untuk setup database.</p>
+                        <p>Script ini akan:</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Menambahkan kolom gambar</li>
+                            <li><i class="fas fa-check"></i> Membuat folder assets/images/</li>
+                            <li><i class="fas fa-check"></i> Verifikasi konfigurasi</li>
+                        </ul>
+                        <a href="setup-database.php" class="btn-card" target="_blank">
+                            <i class="fas fa-cog"></i> Buka Setup Database
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-check-circle"></i> Step 2: Verifikasi Sistem
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Cek status lengkap sistem dan konfigurasi database.</p>
+                        <p>Halaman ini menampilkan:</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Status database</li>
+                            <li><i class="fas fa-check"></i> Language system</li>
+                            <li><i class="fas fa-check"></i> Image columns</li>
+                            <li><i class="fas fa-check"></i> File structure</li>
+                        </ul>
+                        <a href="system-status.php" class="btn-card" target="_blank">
+                            <i class="fas fa-stethoscope"></i> Buka System Status
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-language"></i> Step 3: Test Language Switching
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Test pengalihan bahasa pada halaman utama.</p>
+                        <p>Langkah:</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Buka halaman utama</li>
+                            <li><i class="fas fa-check"></i> Klik tombol ID/EN</li>
+                            <li><i class="fas fa-check"></i> Verifikasi text berubah</li>
+                            <li><i class="fas fa-check"></i> Test di halaman lain</li>
+                        </ul>
+                        <a href="index.php" class="btn-card" target="_blank">
+                            <i class="fas fa-home"></i> Buka Beranda
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WEBSITE PAGES -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-globe"></i> Halaman Website
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-home"></i> Beranda (Homepage)
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Halaman utama dengan informasi ringkas tentang Sulawesi Selatan.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Info tentang Sulsel</li>
+                            <li><i class="fas fa-check"></i> Quick access ke halaman lain</li>
+                            <li><i class="fas fa-check"></i> Language switcher</li>
+                        </ul>
+                        <a href="index.php" class="btn-card" target="_blank">
+                            <i class="fas fa-arrow-right"></i> Buka Beranda
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-scroll"></i> Sejarah
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Timeline lengkap sejarah Sulawesi Selatan dari berbagai era.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Timeline interaktif</li>
+                            <li><i class="fas fa-check"></i> Gambar untuk setiap periode</li>
+                            <li><i class="fas fa-check"></i> Support bahasa ID/EN</li>
+                        </ul>
+                        <a href="history.php" class="btn-card" target="_blank">
+                            <i class="fas fa-arrow-right"></i> Buka Sejarah
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-theater-masks"></i> Kebudayaan
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Warisan budaya dan tradisi lokal Sulawesi Selatan.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Seni & tradisi</li>
+                            <li><i class="fas fa-check"></i> Kuliner lokal</li>
+                            <li><i class="fas fa-check"></i> Gambar untuk setiap item</li>
+                        </ul>
+                        <a href="culture.php" class="btn-card" target="_blank">
+                            <i class="fas fa-arrow-right"></i> Buka Kebudayaan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-map"></i> Wisata
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Destinasi wisata unggulan dengan informasi lengkap.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 10+ destinasi wisata</li>
+                            <li><i class="fas fa-check"></i> Rating & reviews</li>
+                            <li><i class="fas fa-check"></i> Gambar HD dari setiap lokasi</li>
+                        </ul>
+                        <a href="tourism.php" class="btn-card" target="_blank">
+                            <i class="fas fa-arrow-right"></i> Buka Wisata
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-shopping-bag"></i> Produk
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Merchandise dan produk unggulan Sulawesi Selatan.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Produk berkualitas</li>
+                            <li><i class="fas fa-check"></i> Kategori produk</li>
+                            <li><i class="fas fa-check"></i> Gambar produk</li>
+                        </ul>
+                        <a href="merchandise.php" class="btn-card" target="_blank">
+                            <i class="fas fa-arrow-right"></i> Buka Produk
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-cog"></i> Admin Panel
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Panel untuk mengelola dan upload gambar ke semua kategori.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Upload gambar sejarah</li>
+                            <li><i class="fas fa-check"></i> Upload gambar kebudayaan</li>
+                            <li><i class="fas fa-check"></i> Upload gambar wisata</li>
+                        </ul>
+                        <a href="admin.php" class="btn-card" target="_blank">
+                            <i class="fas fa-arrow-right"></i> Buka Admin Panel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MANAGEMENT & TOOLS -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-tools"></i> Management Tools
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-database"></i> phpMyAdmin
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Direct database management dengan phpMyAdmin.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Edit data langsung</li>
+                            <li><i class="fas fa-check"></i> Edit kolom gambar</li>
+                            <li><i class="fas fa-check"></i> Query builder</li>
+                        </ul>
+                        <a href="http://localhost/phpmyadmin" class="btn-card" target="_blank">
+                            <i class="fas fa-database"></i> Buka phpMyAdmin
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-image"></i> Upload via Admin
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Upload gambar dengan interface yang user-friendly.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Modal upload dialog</li>
+                            <li><i class="fas fa-check"></i> Validasi file otomatis</li>
+                            <li><i class="fas fa-check"></i> Instant preview</li>
+                        </ul>
+                        <a href="admin.php" class="btn-card" target="_blank">
+                            <i class="fas fa-upload"></i> Upload via Admin
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-stethoscope"></i> System Monitoring
+                    </div>
+                    <div class="card-body-custom">
+                        <p>Monitor status sistem dan konfigurasi database.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Database status</li>
+                            <li><i class="fas fa-check"></i> Language system check</li>
+                            <li><i class="fas fa-check"></i> File integrity</li>
+                        </ul>
+                        <a href="system-status.php" class="btn-card" target="_blank">
+                            <i class="fas fa-heartbeat"></i> System Status
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOCUMENTATION -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-book"></i> Dokumentasi & Guides
+            </div>
+            
+            <div class="grid-cards">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-star"></i> Complete Setup Guide
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>SETUP_GUIDE_LENGKAP.md</strong></p>
+                        <p>Panduan lengkap setup, language switching, dan image management.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Step-by-step instructions</li>
+                            <li><i class="fas fa-check"></i> Troubleshooting tips</li>
+                            <li><i class="fas fa-check"></i> Database schema info</li>
+                        </ul>
+                        <a href="SETUP_GUIDE_LENGKAP.md" class="btn-card" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Buka Setup Guide
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-images"></i> phpMyAdmin Image Guide
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>PHPMYADMIN_IMAGE_GUIDE.md</strong></p>
+                        <p>Panduan khusus untuk mengelola gambar di phpMyAdmin.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Cara akses phpMyAdmin</li>
+                            <li><i class="fas fa-check"></i> Edit gambar di database</li>
+                            <li><i class="fas fa-check"></i> Path naming convention</li>
+                        </ul>
+                        <a href="PHPMYADMIN_IMAGE_GUIDE.md" class="btn-card" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Buka Image Guide
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-readme"></i> README Lengkap
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>README_COMPLETE.md</strong></p>
+                        <p>Dokumentasi komprehensif tentang website dan fitur-fiturnya.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Teknologi yang digunakan</li>
+                            <li><i class="fas fa-check"></i> Struktur file project</li>
+                            <li><i class="fas fa-check"></i> Content protection info</li>
+                        </ul>
+                        <a href="README_COMPLETE.md" class="btn-card" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Buka README
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-lightbulb"></i> Enhanced Documentation
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>README_ENHANCED.md</strong></p>
+                        <p>Dokumentasi tambahan dengan tips dan best practices.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Advanced features</li>
+                            <li><i class="fas fa-check"></i> Customization guide</li>
+                            <li><i class="fas fa-check"></i> Performance tips</li>
+                        </ul>
+                        <a href="README_ENHANCED.md" class="btn-card" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Buka Enhanced Docs
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-shopping-bag"></i> Merchandise Guide
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>MERCHANDISE_GUIDE.md</strong></p>
+                        <p>Panduan khusus untuk halaman merchandise/produk.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Struktur data produk</li>
+                            <li><i class="fas fa-check"></i> Kategori produk</li>
+                            <li><i class="fas fa-check"></i> Harga & detail</li>
+                        </ul>
+                        <a href="MERCHANDISE_GUIDE.md" class="btn-card" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Buka Merchandise Guide
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <i class="fas fa-tasks"></i> TODO List
+                    </div>
+                    <div class="card-body-custom">
+                        <p><strong>TODO.md</strong></p>
+                        <p>Daftar tugas dan fitur yang sedang dikerjakan atau direncanakan.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Completed tasks</li>
+                            <li><i class="fas fa-check"></i> In-progress items</li>
+                            <li><i class="fas fa-check"></i> Future features</li>
+                        </ul>
+                        <a href="TODO.md" class="btn-card" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Buka TODO List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURES CHECKLIST -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-check-double"></i> Fitur yang Telah Diimplementasikan
+            </div>
+            
+            <div style="background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+                <div style="columns: 2; gap: 40px;">
+                    <div style="margin-bottom: 20px;">
+                        <h5 style="color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-language"></i> Language Switching
+                        </h5>
+                        <ul style="list-style: none; padding: 0; color: #555;">
+                            <li style="margin-bottom: 8px;">✅ Dual language support (ID/EN)</li>
+                            <li style="margin-bottom: 8px;">✅ Language selector di navbar</li>
+                            <li style="margin-bottom: 8px;">✅ Session-based persistence</li>
+                            <li style="margin-bottom: 8px;">✅ URL parameter support (?lang=id)</li>
+                            <li style="margin-bottom: 8px;">✅ 100+ translation keys</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h5 style="color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-image"></i> Image Management
+                        </h5>
+                        <ul style="list-style: none; padding: 0; color: #555;">
+                            <li style="margin-bottom: 8px;">✅ Admin panel upload interface</li>
+                            <li style="margin-bottom: 8px;">✅ phpMyAdmin direct editing</li>
+                            <li style="margin-bottom: 8px;">✅ Automatic file naming</li>
+                            <li style="margin-bottom: 8px;">✅ Supported: JPG, PNG, GIF</li>
+                            <li style="margin-bottom: 8px;">✅ Max 5MB file size</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h5 style="color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-database"></i> Database Integration
+                        </h5>
+                        <ul style="list-style: none; padding: 0; color: #555;">
+                            <li style="margin-bottom: 8px;">✅ Image columns di 3 tabel</li>
+                            <li style="margin-bottom: 8px;">✅ Backward compatible schema</li>
+                            <li style="margin-bottom: 8px;">✅ Content preservation</li>
+                            <li style="margin-bottom: 8px;">✅ Automatic setup script</li>
+                            <li style="margin-bottom: 8px;">✅ MySQL validation</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h5 style="color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-palette"></i> Professional Design
+                        </h5>
+                        <ul style="list-style: none; padding: 0; color: #555;">
+                            <li style="margin-bottom: 8px;">✅ Bootstrap 5.3 framework</li>
+                            <li style="margin-bottom: 8px;">✅ Font Awesome 6.4 icons</li>
+                            <li style="margin-bottom: 8px;">✅ Responsive mobile-friendly</li>
+                            <li style="margin-bottom: 8px;">✅ Modern gradients & animations</li>
+                            <li style="margin-bottom: 8px;">✅ Professional color scheme</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KEY INFORMATION -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i> Informasi Penting
+            </div>
+            
+            <div style="background: #fff3cd; border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                <h5 style="color: #856404; margin-bottom: 15px;">
+                    <i class="fas fa-shield-alt"></i> Content Protection Status
+                </h5>
+                <p style="color: #856404; margin-bottom: 10px;">
+                    ✅ <strong>Semua konten AMAN & TERLINDUNGI</strong>
+                </p>
+                <ul style="color: #856404; padding-left: 20px;">
+                    <li>Tidak ada penghapusan atau pengurangan deskripsi</li>
+                    <li>Semua field original tetap utuh</li>
+                    <li>Kolom gambar adalah penambahan (addition)</li>
+                    <li>Database fully backward compatible</li>
+                    <li>Data dapat di-restore kapan saja</li>
+                </ul>
+            </div>
+
+            <div style="background: #d1ecf1; border-radius: 12px; padding: 20px; border-left: 4px solid #0c5460;">
+                <h5 style="color: #0c5460; margin-bottom: 15px;">
+                    <i class="fas fa-rocket"></i> Getting Started
+                </h5>
+                <ol style="color: #0c5460; padding-left: 20px;">
+                    <li style="margin-bottom: 10px;"><strong>Jalankan Setup:</strong> Klik "Setup Database" di atas</li>
+                    <li style="margin-bottom: 10px;"><strong>Verifikasi:</strong> Cek status di "System Status"</li>
+                    <li style="margin-bottom: 10px;"><strong>Test:</strong> Buka halaman dan klik tombol ID/EN</li>
+                    <li style="margin-bottom: 10px;"><strong>Upload:</strong> Upload gambar via Admin Panel</li>
+                    <li style="margin-bottom: 10px;"><strong>Publish:</strong> Website siap untuk digunakan</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p style="margin-bottom: 15px;">
+                <i class="fas fa-check-circle"></i> <strong>Website Sulawesi Selatan</strong> - Version 2.0
+            </p>
+            <p style="margin-bottom: 5px;">
+                Dengan Fitur Language Switching & Image Management
+            </p>
+            <p style="margin-bottom: 20px;">
+                <small>Last Updated: 2024 | Status: <span class="status-badge">✓ Production Ready</span></small>
+            </p>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <p>
+                <strong>Need Help?</strong> Check the documentation files above or the system-status.php page
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
